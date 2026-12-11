@@ -1,0 +1,88 @@
+{
+  "name": "Purchase",
+  "type": "object",
+  "properties": {
+    "currency": {
+      "type": "string",
+      "enum": [
+        "AFN",
+        "USD"
+      ],
+      "default": "AFN"
+    },
+    "item_name": {
+      "type": "string"
+    },
+    "item_id": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "quantity": {
+      "type": "number"
+    },
+    "unit_cost": {
+      "type": "number"
+    },
+    "total_cost": {
+      "type": "number"
+    },
+    "supplier": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "purchase_date": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "item_name",
+    "quantity",
+    "purchase_date"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
